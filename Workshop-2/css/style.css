@@ -1,0 +1,951 @@
+/* =====================================================================
+   StudyNest - Student Learning Resource Platform
+   5CS045 Full Stack Web Development | Week 1 Workshop
+
+   HOW THIS FILE IS ORGANISED
+   1. Variables & reset
+   2. Base styles (typography, buttons, cards)
+   3. Header & navigation          (Flexbox)
+   4. Hero & statistics            (Flexbox)
+   5. Page layout                  (CSS Grid: content + sidebar)
+   6. Courses                      (CSS Grid)
+   7. Resources                    (Flexbox)
+   8. Media                        (CSS Grid)
+   9. Announcements                (Flexbox)
+  10. Sidebar                      (Flexbox)
+  11. Footer                       (CSS Grid)
+  12. Responsive design            (Media queries: tablet & desktop)
+
+   We design MOBILE FIRST: the default styles are for phones, then
+   media queries add changes for tablets and desktops.
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. VARIABLES & RESET
+   Variables keep our colours and sizes in one place. Change a value
+   here and it updates everywhere.
+   --------------------------------------------------------------------- */
+:root {
+  --primary: #4f46e5;
+  --primary-dark: #3730a3;
+  --primary-light: #eef2ff;
+  --accent: #f59e0b;
+  --text: #1e293b;
+  --text-muted: #64748b;
+  --background: #f8fafc;
+  --white: #ffffff;
+  --border: #e2e8f0;
+  --dark: #0f172a;
+
+  --radius: 16px;
+  --shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+  --shadow-hover: 0 12px 28px rgba(79, 70, 229, 0.18);
+  --transition: 0.25s ease;
+}
+
+/* Make width calculations simple: padding and border are included in width */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;       /* smooth scrolling when clicking nav links */
+  scroll-padding-top: 1rem;      /* keeps headings from touching the top edge */
+}
+
+
+/* ---------------------------------------------------------------------
+   2. BASE STYLES
+   --------------------------------------------------------------------- */
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--text);
+  background-color: var(--background);
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;   /* images never overflow their container */
+  height: auto;
+}
+
+h1, h2, h3 {
+  margin: 0 0 0.5rem;
+  line-height: 1.25;
+  color: var(--dark);
+}
+
+h1 { font-size: 2rem; }
+h2 { font-size: 1.6rem; }
+h3 { font-size: 1.2rem; }
+
+p { margin: 0 0 1rem; }
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--primary-dark);
+}
+
+/* Visible outline for keyboard users */
+a:focus-visible,
+video:focus-visible,
+audio:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Centres content and limits the maximum width */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Skip link: hidden until focused with the keyboard */
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 1rem;
+  padding: 0.6rem 1rem;
+  background: var(--accent);
+  color: var(--dark);
+  font-weight: 600;
+  border-radius: 8px;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* Small uppercase label above headings */
+.eyebrow {
+  margin-bottom: 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+/* ----- Buttons ----- */
+.btn {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  font-weight: 600;
+  border-radius: 999px;
+  transition: transform var(--transition), background-color var(--transition), box-shadow var(--transition);
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--dark);
+}
+
+.btn-primary:hover {
+  background: #fbbf24;
+  color: var(--dark);
+  box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4);
+}
+
+.btn-light {
+  background: rgba(255, 255, 255, 0.15);
+  color: var(--white);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+.btn-light:hover {
+  background: var(--white);
+  color: var(--primary-dark);
+}
+
+/* ----- Cards (reused all over the site) ----- */
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+}
+
+.card-body {
+  padding: 1.25rem;
+}
+
+/* Small coloured label */
+.badge {
+  display: inline-block;
+  margin-bottom: 0.6rem;
+  padding: 0.15rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+  background: var(--primary-light);
+  border-radius: 999px;
+}
+
+.badge-featured {
+  color: #92400e;
+  background: #fef3c7;
+}
+
+.text-link {
+  font-weight: 600;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+}
+
+
+/* ---------------------------------------------------------------------
+   3. HEADER & NAVIGATION  (Flexbox)
+   --------------------------------------------------------------------- */
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  z-index: 50;
+}
+
+.header-inner {
+  display: flex;
+  flex-direction: column;     /* stack brand above the menu on phones */
+  align-items: center;        /* centre items on the cross axis */
+  gap: 0.75rem;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: var(--dark);
+}
+
+.brand:hover {
+  color: var(--dark);
+}
+
+.brand-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--primary), #7c3aed);
+  border-radius: 12px;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-name {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.brand-tagline {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.nav-list {
+  display: flex;
+  flex-wrap: wrap;            /* links wrap onto a new line if there is no space */
+  justify-content: center;    /* centre links on the main axis */
+  gap: 0.35rem;
+  list-style: none;
+}
+
+.nav-list a {
+  display: block;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+  border-radius: 999px;
+}
+
+.nav-list a:hover {
+  color: var(--white);
+  background: var(--primary);
+}
+
+
+/* ---------------------------------------------------------------------
+   4. HERO & STATISTICS
+   --------------------------------------------------------------------- */
+.hero {
+  padding: 2.5rem 0;
+  color: var(--white);
+  background: linear-gradient(135deg, #312e81 0%, #4f46e5 60%, #7c3aed 100%);
+}
+
+.hero h1 {
+  color: var(--white);
+}
+
+.hero .eyebrow {
+  color: #c7d2fe;
+}
+
+.hero-inner {
+  display: flex;
+  flex-direction: column;     /* text on top, image below (phones) */
+  align-items: center;
+  gap: 2rem;
+}
+
+.hero-lead {
+  font-size: 1.05rem;
+  color: #e0e7ff;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.hero-figure {
+  margin: 0;
+}
+
+.hero-figure img {
+  width: 100%;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+}
+
+/* Statistics strip */
+.stats {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.stats-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem 0;
+  list-style: none;
+}
+
+.stats-list li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1 1 40%;              /* two items per row on phones */
+  text-align: center;
+}
+
+.stats-list strong {
+  font-size: 1.8rem;
+  line-height: 1.2;
+  color: var(--primary);
+}
+
+.stats-list span {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+
+/* ---------------------------------------------------------------------
+   5. PAGE LAYOUT  (CSS Grid)
+   On phones everything is one column. On desktop we add a sidebar.
+   --------------------------------------------------------------------- */
+.page-layout {
+  display: grid;
+  grid-template-columns: 1fr;   /* one column */
+  gap: 2rem;
+  padding-top: 2rem;
+  padding-bottom: 3rem;
+}
+
+.section {
+  margin-bottom: 3rem;
+  scroll-margin-top: 1rem;
+}
+
+.section-header {
+  margin-bottom: 1.5rem;
+}
+
+.section-header p:last-child {
+  margin-bottom: 0;
+  color: var(--text-muted);
+}
+
+
+/* ---------------------------------------------------------------------
+   6. COURSES  (CSS Grid)
+   --------------------------------------------------------------------- */
+.course-grid {
+  display: grid;
+  grid-template-columns: 1fr;   /* 1 column on phones */
+  gap: 1.5rem;
+}
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.course-card img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* Image zooms slightly when you hover over the card */
+.course-card:hover img {
+  transform: scale(1.05);
+}
+
+.course-card .card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;                      /* body fills the card so links line up at the bottom */
+  align-items: flex-start;
+}
+
+.course-card .card-body p {
+  color: var(--text-muted);
+}
+
+.course-card .text-link {
+  margin-top: auto;             /* pushes the link to the bottom of the card */
+}
+
+.meta-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  list-style: none;
+}
+
+.meta-list li {
+  padding: 0.1rem 0.7rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+
+/* ---------------------------------------------------------------------
+   7. RESOURCES  (Flexbox)
+   --------------------------------------------------------------------- */
+.resource-groups {
+  display: flex;
+  flex-direction: column;       /* stacked on phones */
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.resource-card {
+  flex: 1;
+  padding: 1.25rem;
+  border-top: 4px solid var(--primary);
+}
+
+.resource-card ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.resource-card a {
+  font-weight: 600;
+}
+
+.resource-card a::before {
+  content: "\2192\00a0";        /* small arrow before every link */
+  color: var(--accent);
+}
+
+.study-plan {
+  padding: 1.5rem;
+  background: var(--primary-light);
+  border-color: #c7d2fe;
+}
+
+.study-plan ol {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-left: 1.25rem;
+}
+
+
+/* ---------------------------------------------------------------------
+   8. MULTIMEDIA  (CSS Grid)
+   --------------------------------------------------------------------- */
+.media-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.media-figure {
+  margin: 0;
+}
+
+.media-figure img {
+  width: 100%;
+}
+
+figcaption {
+  padding: 0.8rem 1.25rem;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--text-muted);
+  background: var(--white);
+}
+
+.media-card {
+  padding: 1.25rem;
+}
+
+.media-card video {
+  width: 100%;
+  margin-bottom: 0.9rem;
+  background: var(--dark);
+  border-radius: 10px;
+}
+
+.media-card audio {
+  width: 100%;
+  margin-bottom: 0.9rem;
+}
+
+.media-card p {
+  color: var(--text-muted);
+}
+
+.tip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.tip-list li {
+  padding: 0.2rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #065f46;
+  background: #d1fae5;
+  border-radius: 999px;
+}
+
+
+/* ---------------------------------------------------------------------
+   9. ANNOUNCEMENTS  (Flexbox)
+   --------------------------------------------------------------------- */
+.announcement-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.announcement {
+  display: flex;
+  flex-direction: column;       /* image above text on phones */
+}
+
+.announcement-image {
+  margin: 0;
+}
+
+.announcement-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.announcement-text {
+  padding: 1.25rem;
+}
+
+.announcement-text time {
+  display: inline-block;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.announcement-text p {
+  margin-bottom: 0;
+  color: var(--text-muted);
+}
+
+
+/* ---------------------------------------------------------------------
+   10. SIDEBAR  (Flexbox)
+   --------------------------------------------------------------------- */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.side-card {
+  padding: 1.25rem;
+}
+
+.side-card h2 {
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.6rem;
+  font-size: 1.1rem;
+  border-bottom: 2px solid var(--primary-light);
+}
+
+.deadline-list,
+.link-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  list-style: none;
+}
+
+.deadline-list li {
+  display: flex;
+  justify-content: space-between;   /* title left, date right */
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.95rem;
+}
+
+.deadline-list time {
+  flex-shrink: 0;
+  padding: 0.1rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #9a3412;
+  background: #ffedd5;
+  border-radius: 6px;
+}
+
+.link-list a {
+  font-weight: 600;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+}
+
+.tag-list li {
+  padding: 0.2rem 0.8rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--primary-dark);
+  background: var(--primary-light);
+  border-radius: 999px;
+  cursor: default;
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.tag-list li:hover {
+  color: var(--white);
+  background: var(--primary);
+}
+
+.tip-card {
+  color: var(--white);
+  background: linear-gradient(135deg, var(--primary), #7c3aed);
+  border: none;
+}
+
+.tip-card h2 {
+  color: var(--white);
+  border-bottom-color: rgba(255, 255, 255, 0.3);
+}
+
+.tip-card p {
+  margin: 0;
+  color: #e0e7ff;
+}
+
+
+/* ---------------------------------------------------------------------
+   11. FOOTER  (CSS Grid)
+   --------------------------------------------------------------------- */
+.site-footer {
+  color: #cbd5e1;
+  background: var(--dark);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+  padding-top: 3rem;
+  padding-bottom: 2rem;
+}
+
+.footer-brand {
+  margin-bottom: 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--white);
+}
+
+.site-footer h2 {
+  margin-bottom: 0.8rem;
+  font-size: 1rem;
+  color: var(--white);
+}
+
+.site-footer ul {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  list-style: none;
+}
+
+.site-footer address {
+  font-style: normal;
+}
+
+.site-footer a {
+  color: #cbd5e1;
+}
+
+.site-footer a:hover {
+  color: var(--accent);
+}
+
+.footer-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-top: 1.25rem;
+  padding-bottom: 1.25rem;
+  font-size: 0.9rem;
+  border-top: 1px solid #1e293b;
+}
+
+.footer-bottom p {
+  margin: 0;
+}
+
+
+/* =====================================================================
+   12. RESPONSIVE DESIGN (MEDIA QUERIES)
+   Mobile  : default styles above (under 600px)
+   Tablet  : 600px and up
+   Desktop : 992px and up
+   ===================================================================== */
+
+/* ---------------------- TABLET (600px and up) ---------------------- */
+@media (min-width: 600px) {
+
+  h1 { font-size: 2.5rem; }
+  h2 { font-size: 1.8rem; }
+
+  /* Header: brand on the left, menu on the right */
+  .header-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+
+  /* Statistics: all four in one row */
+  .stats-list li {
+    flex: 1 1 0;
+  }
+
+  /* Courses: two columns, the featured course spans both */
+  .course-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .course-featured {
+    grid-column: span 2;
+    flex-direction: row;         /* image left, text right */
+  }
+
+  .course-featured img {
+    width: 45%;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: cover;
+  }
+
+  .course-featured .card-body {
+    justify-content: center;
+    padding: 1.75rem;
+  }
+
+  /* Resources: three cards in a row */
+  .resource-groups {
+    flex-direction: row;
+  }
+
+  /* Media: figure spans the full width, video and audio sit side by side */
+  .media-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .media-figure {
+    grid-column: 1 / -1;         /* from first to last grid line */
+  }
+
+  /* Announcements: image left, text right */
+  .announcement {
+    flex-direction: row;
+    align-items: stretch;
+  }
+
+  .announcement-image {
+    flex: 0 0 38%;
+  }
+
+  .announcement-text {
+    flex: 1;
+    align-self: center;
+  }
+
+  /* Sidebar: cards form a 2 column grid below the content */
+  .sidebar {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  /* Footer: 2 columns */
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-about {
+    grid-column: 1 / -1;
+  }
+}
+
+
+/* ---------------------- DESKTOP (992px and up) ---------------------- */
+@media (min-width: 992px) {
+
+  h1 { font-size: 3rem; }
+
+  /* Sticky header: stays at the top while scrolling */
+  .site-header {
+    position: sticky;
+    top: 0;
+  }
+
+  html {
+    scroll-padding-top: 5.5rem;
+  }
+
+  .section {
+    scroll-margin-top: 5.5rem;
+  }
+
+  /* Hero: text left, image right */
+  .hero {
+    padding: 4rem 0;
+  }
+
+  .hero-inner {
+    flex-direction: row;
+    gap: 3rem;
+  }
+
+  .hero-text,
+  .hero-figure {
+    flex: 1;
+  }
+
+  /* Main layout: wide content column + 320px sidebar */
+  .page-layout {
+    grid-template-columns: 1fr 320px;
+    gap: 2.5rem;
+    padding-top: 3rem;
+  }
+
+  /* Sidebar goes back to one stacked column and sticks while scrolling */
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    align-self: start;           /* needed so "sticky" works inside a grid */
+    position: sticky;
+    top: 5.5rem;
+  }
+
+  /* Footer: 4 columns (the first is wider) */
+  .footer-grid {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+
+  .footer-about {
+    grid-column: auto;
+  }
+}
+
+
+/* ---------------------- EXTRA SMALL PHONES ---------------------- */
+@media (max-width: 380px) {
+  .btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
